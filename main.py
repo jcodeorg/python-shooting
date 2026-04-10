@@ -1,7 +1,13 @@
 # python shooting game samaple
+# pip install pygame-ce
+# pip insatall pybag
+# Python 3.11.9 (Downgrade)
+# pip install pygbag==0.9.2 (Downgrade)
+
 import pygame
 import random
 import sys
+import asyncio
 
 # 初期化
 pygame.init()
@@ -94,7 +100,7 @@ def check_collision(rect1_x, rect1_y, rect1_w, rect1_h, rect2_x, rect2_y, rect2_
             rect1_y + rect1_h > rect2_y)
 
 # メインゲームループ
-def main():
+async def main():
     player = Player()
     bullets = []
     enemies = []
@@ -179,10 +185,11 @@ def main():
         
         pygame.display.flip()
         clock.tick(FPS)
+        await asyncio.sleep(0)   # ← これがブラウザで動くための必須行
     
     pygame.quit()
     sys.exit()
 
 # メイン関数実行
 if __name__ == "__main__":
-    main()
+    asyncio.run(main())
